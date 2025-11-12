@@ -6,6 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Services\LoginService;
+use App\Services\RegisterService;
+use App\Services\LogoutService;
+use App\Services\ValidationService;
+use App\Services\TokenService;
+use Illuminate\Auth\Events\Validated;
 
 class UsersController extends Controller
 {
@@ -13,43 +19,22 @@ class UsersController extends Controller
 
     public function register(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|email:rfc,dns',
-            'password' => 'required|string|regex:^(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]).{8,}$',
-            'password_repetition' => 'required|string|regex:^(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]).{8,}$'
-        ]);
-        if($validated['password'] == $validated['password_repetition']){
-            $user = User::create($validated);
-            $token = $user->createToken('authToken')->plainTextToken;
-            return response()->json([
-                'user' => $user,
-                'token' => $token,
-                'msg' => 'success'
-            ]);
-        }
+        $validator = new ValidationService;
+        $validated = $validator->validateRegCredentials($request);
+        $tokenService = new TokenService;
+        $regService = new RegisterService($tokenService);
+
+        return $regService->createUser($validated);
+        
     }
     public function login(Request $request) {
-        $validated = $request->validate([
-            'email' => 'required|email:rfc,dns',
-            'password' => 'required|string|regex:^(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]).{8,}$'
-        ]);
+        $validator = new ValidationService;
+        $validated = $validator->validateLoginCredentials($request);
+        $tokenService = new TokenService;
+        $loginService = new LoginService($tokenService);
         
-        
-        if(Auth::attempt($validated)){
-            $user = User::where('email', $request->email)->firsOrFail();
+        return $loginService->loginUser($validated);
 
-            $token = $user->createToken('auth-token')->plainTextToken;
-            return response()->json([
-                'user' => $user,
-                'token'=> $token,
-                'msg' => 'success'
-            ]);
-        }
-        return response()->json([
-            'page' => 'login_page',
-            'msg' => 'failed',
-        ]);
     }
     public function getUser(Request $request){
     
@@ -57,6 +42,9 @@ class UsersController extends Controller
     }
     
     public function logout(Request $request){
-        $request->user()->currentAccessToken()->delete();
+        $tokenService = new TokenService;
+        $logoutService = new LogoutService($tokenService);
+        
+        return $logoutService->logoutUser();
     }
 }

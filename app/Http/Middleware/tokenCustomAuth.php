@@ -25,7 +25,9 @@ class tokenCustomAuth
     {
 
         $token = $request->cookie('auth_token');
-
+        if (Auth::check()){
+            return $next($request);
+        }
         if(!$token){
             $response = $next($request);
             return $response->withCookie($this->tokenService->clearTokenCookie());
@@ -33,9 +35,11 @@ class tokenCustomAuth
         $user = $this->tokenService->validateToken($token);
         if ($user){
             Auth::login($user);
-            return $next
+            return $next($request);
+        }else{
+            $response = $next($request);
+            return $response->withCookie($this->tokenService->clearTokenCookie());
         }
-
         return $next($request);
     }
 }
