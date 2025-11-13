@@ -29,6 +29,7 @@ class RegisterService
         }
         if (!($credentials['password'] == $credentials['password_repetition']))
         {
+            echo 'error in password';
             return response()->json([
                 'msg' => "Passwords not Matching"
             ]);

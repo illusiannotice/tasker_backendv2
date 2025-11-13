@@ -53,4 +53,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Task::class);
     }
+    public function directories(){
+        return $this->hasMany(DirectoryModel::class);
+    }
+    public function files(){
+        return $this->hasMany(FileModel::class);
+    }
 }
