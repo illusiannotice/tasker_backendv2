@@ -13,14 +13,11 @@ class Files extends Migration
      */
     public function up()
     {
-        Schema::create('files', function (Blueprint $table){
+        Schema::create('files', function (Blueprint $table) {
 
             $table->id();
             $table->string('name');
-            $table->foreign('user_id')->references('id')->on('users');
-            $table->foreign('directory_id')->references('id')->on('directories');
-
-
+            $table->foreignId('directory_id')->constrained('directories');
         });
     }
 

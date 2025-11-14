@@ -5,7 +5,7 @@ namespace App\Http\Middleware;
 use App\Services\TokenService;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\User;
 
 class tokenCustomAuth
 {
@@ -24,22 +24,13 @@ class tokenCustomAuth
     public function handle(Request $request, Closure $next)
     {
 
-        $token = $request->cookie('auth_token');
-        if (Auth::check()){
-            return $next($request);
+        if ($token = $request->cookie('auth_token')) {
+            if ($user = $this->tokenService->validateToken($token)) {
+                auth()->setUser($user);
+                return $next($request);
+            }
         }
-        if(!$token){
-            $response = $next($request);
-            return $response->withCookie($this->tokenService->clearTokenCookie());
-        }
-        $user = $this->tokenService->validateToken($token);
-        if ($user){
-            Auth::login($user);
-            return $next($request);
-        }else{
-            $response = $next($request);
-            return $response->withCookie($this->tokenService->clearTokenCookie());
-        }
-        return $next($request);
+    
+        return response()->json(['message' => 'Unauthenticated'], 401);
     }
 }

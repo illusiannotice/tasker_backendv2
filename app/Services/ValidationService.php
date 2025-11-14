@@ -12,9 +12,19 @@ class ValidationService
     {
         $valid = $request->validate([
             'name' => 'required|string',
-            'email' => 'required|email:rfc,dns',
-            'password' => 'required|string|regex:^(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]).{8,}$',
-            'password_repetition' => 'required|string|regex:^(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]).{8,}$'
+            'email' => 'required|email',
+            'password' => [
+                'required',
+                'min:8',
+                'regex:/[0-9]/',
+                'regex:/[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]/',
+            ],
+            'password_repetition' => [
+                'required',
+                'min:8',
+                'regex:/[0-9]/',
+                'regex:/[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]/',
+            ],
         ]);
         if($valid){
             return $valid;
@@ -25,7 +35,12 @@ class ValidationService
     {
         $valid = $request->validate([
             'email' => 'required|email:rfc,dns',
-            'password' => 'required|string|regex:^(?=.*[0-9])(?=.*[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]).{8,}$',
+            'password' => [
+                'required',
+                'min:8',
+                'regex:/[0-9]/',
+                'regex:/[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]/',
+            ]
         ]);
         if($valid){
             return $valid;

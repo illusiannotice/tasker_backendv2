@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Services\TokenService;
+use Illuminate\Validation\ValidationException;
 
 
 
@@ -20,16 +21,18 @@ class LoginService
     public function loginUser(array $credentials)
     {
         $user = User::where('email', $credentials['email'])->first();
-        if($user && Hash::make($credentials['password']) == $user->password)
+        if(!$user || $user->password != bcrypt($credentials['password']))
         {
-            $tokenCookie = $this->tokenService->createTokenCookie($user);
-            return response()->json([
-                'user' => $user,
-                'msg' => "Logged in successfully"
-            ])->withCookie($tokenCookie);
+            throw ValidationException::withMessages([
+                'email' => ['The provided credentials are incorrect.'],
+            ]);  
         }
+        auth()->setUser($user);
+        $tokenCookie = $this->tokenService->createTokenCookie($user);
         return response()->json([
-            'msg' => "Failed to Log in. Invalid Credentials"
-        ]);
+            'user' => $user,
+            'msg' => "Logged in successfully"
+        ])->withCookie($tokenCookie);
+        
     }
 }
