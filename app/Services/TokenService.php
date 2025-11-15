@@ -17,7 +17,7 @@ class TokenService
             $token,
             60 * 24 * 7,
             '/',
-            null,
+            "127.0.0.1",
             false,
             true,
             false,

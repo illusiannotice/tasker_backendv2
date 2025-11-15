@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Services\TokenService;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 
@@ -20,8 +21,12 @@ class LoginService
 
     public function loginUser(array $credentials)
     {
+
+
         $user = User::where('email', $credentials['email'])->first();
-        if(!$user || $user->password != bcrypt($credentials['password']))
+        Log::info('password is ' . $user->password);
+        Log::info('request password hash is ' . bcrypt($credentials['password']));
+        if(!$user || !Hash::check(($credentials['password']), $user->password))
         {
             throw ValidationException::withMessages([
                 'email' => ['The provided credentials are incorrect.'],

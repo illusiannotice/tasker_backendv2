@@ -24,7 +24,7 @@ Route::post('/logout', [UsersController::class, 'logout']);
 
 Route::middleware(tokenCustomAuth::class)->group(function (){
 
-    Route::get('/get_user', [UsersController::class, 'get_user']);
+    Route::get('/get_user', [UsersController::class, 'getUser']);
     
     Route::get('/get_tasks', [TaskController::class, 'get_all_tasks']);
     Route::post('/add_task', [TaskController::class, 'add_task']);

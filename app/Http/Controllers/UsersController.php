@@ -35,7 +35,9 @@ class UsersController extends Controller
     }
     public function getUser(Request $request){
     
-        return response()->json($request->user());
+        return response()->json([
+            'user' => $request->user()
+        ]);
     }
     
     public function logout(Request $request){

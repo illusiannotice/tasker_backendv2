@@ -35,6 +35,7 @@ class RegisterService
                     'msg' => "Passwords not Matching"
                 ]);
             }
+            $credentials["password"] = bcrypt($credentials["password"]); 
             $user = User::create($credentials);
             auth()->setUser($user);
             $tokenCookie = $this->tokenService->createTokenCookie($user);
