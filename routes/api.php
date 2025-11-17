@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\tokenCustomAuth;
+use Illuminate\Foundation\Testing\Concerns\MakesHttpRequests;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +28,7 @@ Route::middleware(tokenCustomAuth::class)->group(function (){
 
     Route::get('/get_user', [UsersController::class, 'getUser']);
     
-    Route::get('/get_tasks', [TaskController::class, 'get_all_tasks']);
-    Route::post('/add_task', [TaskController::class, 'add_task']);
+    Route::post('/get_directories', [DirectoryController::class, 'get_directories']);
+    Route::post('/add_directory', [DirectoryController::class,'make_directory']);
+    Route::post('/delete', [DirectoryController::class, 'remove_directory']);
 });

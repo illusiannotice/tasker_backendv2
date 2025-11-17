@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\DirectoryModel;
-use App\Services\directoryService;
+use App\Http\Requests\DirectoryRequest;
+use App\Services\DirectoryService;
 
 /*TODO 2. finish file manager related controllers
        3. make api endpoints
@@ -12,37 +11,30 @@ use App\Services\directoryService;
 
 class DirectoryController extends Controller
 {
-    public function get_directories(Request $request)
+    public function get_directories(DirectoryRequest $request)
     {
-
-        $dirServ = new directoryService;
-        return $dirServ($request->user());
+        $dirServ = new DirectoryService;
+        return $dirServ->get_all_dirs($request->user(), $request->path);
     }
-    public function make_directory(Request $request)
+    public function make_directory(DirectoryRequest $request)
     {
-
-        $data = $request->validate();
-        $dirServ = new directoryService;
-        return $dirServ->make_dir($data, $request->user());
+        $dirServ = new DirectoryService;
+        return $dirServ->make_dir($request->all(), $request->user());
     }
-    public function remove_directory(Request $request) {
-
-        $data = $request->validate();
-        $dirServ = new directoryService;
-        return $dirServ->remove_dir($data, $request->user());
+    public function remove_directory(DirectoryRequest $request) {
+        $dirServ = new DirectoryService;
+        return $dirServ->remove_dir($request->all(), $request->user());
 
     }
-    public function move_directory(Request $request) {
+    public function move_directory(DirectoryRequest $request) {
 
-        $data = $request->validate();
-        $dirServ = new directoryService;
-        return $dirServ->move_dir($data, $request->user());
+        $dirServ = new DirectoryService;
+        return $dirServ->move_dir($request->all(), $request->user());
     }
-    public function rename_directory(Request $request) {
+    public function rename_directory(DirectoryRequest $request) {
 
-        $data = $request->validate();
-        $dirServ = new directoryService;
-        return $dirServ->rename_dir($data, $request->user());
+        $dirServ = new DirectoryService;
+        return $dirServ->rename_dir($request->all(), $request->user());
 
     }
 }

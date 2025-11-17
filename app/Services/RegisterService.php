@@ -39,7 +39,6 @@ class RegisterService
             $user = User::create($credentials);
             auth()->setUser($user);
             $tokenCookie = $this->tokenService->createTokenCookie($user);
-            
             return response()->json([
                 'user' => $user,
                 'msg' => 'Registration success'

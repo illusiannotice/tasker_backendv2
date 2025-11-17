@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
+use App\Http\Requests\RegisterRequest;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use App\Services\LoginService;
 use App\Services\RegisterService;
 use App\Services\LogoutService;
@@ -14,19 +15,15 @@ class UsersController extends Controller
 {
 
 
-    public function register(Request $request)
+    public function register(RegisterRequest $request)
     {
-        $validator = new ValidationService;
-        $validated = $validator->validateRegCredentials($request);
         $tokenService = new TokenService;
         $regService = new RegisterService($tokenService);
 
-        return $regService->createUser($validated);
+        return $regService->createUser($request->all());
         
     }
-    public function login(Request $request) {
-        $validator = new ValidationService;
-        $validated = $validator->validateLoginCredentials($request);
+    public function login(LoginRequest $request) {
         $tokenService = new TokenService;
         $loginService = new LoginService($tokenService);
         

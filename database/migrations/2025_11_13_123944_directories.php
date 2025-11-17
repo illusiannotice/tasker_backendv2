@@ -17,7 +17,7 @@ class Directories extends Migration
 
             $table->id();
             $table->string('name');
-            $table->string('parent');
+            $table->string('path');
             $table->foreignId('user_id')->constrained('users');
         });
     }

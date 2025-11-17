@@ -5,11 +5,11 @@ namespace App\Services;
 use App\Models\User;
 
 
-class directoryService{
-    public function get_all_dirs(User $user){
+class DirectoryService{
+    public function get_all_dirs(User $user, string $path){
 
         return response()->json([
-            'directories' => $user->directories()->all(),
+            'directories' => $user->directories()->where('path', $path)->get(),
             'message' => "Directories returned successfully"
         ]);
 

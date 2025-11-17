@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\FileModel;
+use App\Http\Requests\FileRequest;
 use App\Services\fileService;
 
 class FileController extends Controller
@@ -13,22 +12,19 @@ class FileController extends Controller
     {
         $this->fileServ = new fileService;
     }
-    public function create_file(Request $request)
+    public function create_file(FileRequest $request)
     {
-        $data = $request->validate();
-        $rootDir = $request->user()->directories()->where('parent', $data['parent'])->where('name', $data['name']);
-        return $this->fileServ->add_file($data, $rootDir);
+        $rootDir = $request->user()->directories()->where('path', $request->path)->first();
+        return $this->fileServ->add_file($request->all(), $rootDir);
     }
-    public function delete_file(Request $request)
+    public function delete_fil(FileRequest $request)
     {
-        $data = $request->validate();
-        $rootDir = $request->user()->directories()->where('parent', $data['parent'])->where('name', $data['name']);
-        return $this->fileServ->del_file($data, $rootDir);
+        $rootDir = $request->user()->directories()->where('path', $request->path)->first();
+        return $this->fileServ->del_file($request->all(), $rootDir);
     }
-    public function rename_file(Request $request)
+    public function rename_fil(FileRequest $request)
     {
-        $data = $request->validate();
-        $rootDir = $request->user()->directories()->where('parent', $data['parent'])->where('name', $data['name']);
-        return $this->fileServ->rename_file_service($data, $rootDir);
+        $rootDir = $request->user()->directories()->where('path', $request->path)->first();
+        return $this->fileServ->rename_file_service($request->all(), $rootDir);
     }
 }

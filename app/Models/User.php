@@ -6,7 +6,7 @@ namespace App\Models;
 
 use App\Http\Middleware\Authenticate;
 use Dom\Attr;
-
+use Illuminate\Support\Facades\Log;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -22,6 +22,22 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::created(function ($user) {
+            // Create default directory after user is created
+            try {
+                $user->directories()->create([
+                    'name' => 'root',
+                    'path' => '/',
+                ]);
+            } catch (\Exception $e) {
+                Log::error('Failed to create default directory: ' . $e->getMessage());
+            }
+        });
+    }
     protected $fillable = [
         'name',
         'email',
@@ -49,10 +65,6 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
-    }
-    public function tasks()
-    {
-        return $this->hasMany(Task::class);
     }
     public function directories(){
         return $this->hasMany(DirectoryModel::class);

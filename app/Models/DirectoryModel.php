@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class DirectoryModel extends Model
 {
     use HasFactory;
-
+    public $timestamps = false;
+    protected $table = 'directories';
     protected $fillable = [
         'name',
-        'parent'
+        'path'
     ];
     public function files(){
         return $this->hasMany(FileModel::class);
