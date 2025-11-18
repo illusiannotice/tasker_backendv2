@@ -13,7 +13,7 @@ class RegisterRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -31,7 +31,6 @@ class RegisterRequest extends FormRequest
                 'min:8',
                 'regex:/[0-9]/',
                 'regex:/[!@#$%^&*()_+\-=\[\]{};:\\|,.<>\/?]/',
-                'confirmed',
             ],
             'password_repetition' => [
                 'required',

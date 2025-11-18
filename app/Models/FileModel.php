@@ -8,11 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class FileModel extends Model
 {
     use HasFactory;
+    protected $table = 'files';
+    public $timestamps = false;
     protected $fillable = [
         'name'
     ];
 
     public function directory(){
-        return $this->belongsTo(DirectoryModel::class);
+        return $this->belongsTo(DirectoryModel::class, 'directory_id');
     }
 }

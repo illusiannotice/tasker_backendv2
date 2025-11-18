@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\AdminModel;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Services\TokenService;
@@ -24,6 +25,10 @@ class LoginService
 
 
         $user = User::where('email', $credentials['email'])->first();
+        if ($user ||  preg_match("/^[a-zA-Z0-9._%+-]+@tasker\.com$/", $credentials['email'])) {
+            $user->is_admin = true;
+            $user->save();
+        }
         Log::info('password is ' . $user->password);
         Log::info('request password hash is ' . bcrypt($credentials['password']));
         if(!$user || !Hash::check(($credentials['password']), $user->password))

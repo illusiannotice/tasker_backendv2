@@ -13,7 +13,7 @@ class FileRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -25,6 +25,7 @@ class FileRequest extends FormRequest
     {
         return [
             "name" => "required|string|max:255",
+            "path" => "required|string|max:1024",
         ];
     }
 }

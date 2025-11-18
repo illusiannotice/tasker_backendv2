@@ -15,7 +15,7 @@ class DirectoryModel extends Model
         'path'
     ];
     public function files(){
-        return $this->hasMany(FileModel::class);
+        return $this->hasMany(FileModel::class, 'directory_id');
     }
     public function user(){
         return $this->belongsTo(User::class);

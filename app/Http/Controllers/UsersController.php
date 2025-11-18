@@ -40,7 +40,7 @@ class UsersController extends Controller
     public function logout(Request $request){
         $tokenService = new TokenService;
         $logoutService = new LogoutService($tokenService);
-        
-        return $logoutService->logoutUser();
+        $user = $request->user();
+        return $logoutService->logoutUser($user);
     }
 }
